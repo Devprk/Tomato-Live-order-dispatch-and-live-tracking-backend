@@ -122,6 +122,7 @@ Order APIs
 Method       |   Endpoint  | Description
 
 POST    |  /api/orders     |Create an order
+
 GET      |/api/orders/:id  |Retrieve an order
 
 Protected endpoints require a valid JWT access token.
