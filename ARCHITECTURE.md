@@ -52,9 +52,13 @@ The application follows a modular, layered backend architecture.
 
 4. Project Directory Structure
 
+# Project File Structure
+
+```text
 tomato-live/
 │
 ├── src/
+│   │
 │   ├── config/
 │   │   └── db.js
 │   │
@@ -78,8 +82,11 @@ tomato-live/
 ├── .env
 ├── .gitignore
 ├── package.json
+├── package-lock.json
+│
 ├── README.md
 └── ARCHITECTURE.md
+```
 
 5. Architecture Layers
 
@@ -367,6 +374,59 @@ flowchart TD
 
     H --> J[(MongoDB Atlas)]
     I --> J
+```
+
+# Order Processing Flow
+```mermaid
+flowchart TD
+    A[Customer] --> B[Send Order Request]
+    B --> C[Express.js Order API]
+    C --> D[JWT Authentication]
+    D --> E{Authenticated?}
+
+    E -->|No| F[Return 401 Unauthorized]
+    E -->|Yes| G[Order Controller]
+
+    G --> H[Check Idempotency Key]
+    H --> I{Duplicate Order?}
+
+    I -->|Yes| J[Return Existing Order]
+    I -->|No| K[Validate Order Data]
+
+    K --> L{Valid Order?}
+    L -->|No| M[Return Error Response]
+    L -->|Yes| N[Save Order in MongoDB]
+
+    N --> O[Return Order Response]
+    O --> P[Customer Receives Order Details]
+```
+
+# Future live tracking architecture 
+
+## Order Processing Flow
+
+```mermaid
+flowchart TD
+    A[Customer] --> B[Send Order Request]
+    B --> C[Express.js Order API]
+    C --> D[JWT Authentication]
+    D --> E{Authenticated?}
+
+    E -->|No| F[Return 401 Unauthorized]
+    E -->|Yes| G[Order Controller]
+
+    G --> H[Check Idempotency Key]
+    H --> I{Duplicate Order?}
+
+    I -->|Yes| J[Return Existing Order]
+    I -->|No| K[Validate Order Data]
+
+    K --> L{Valid Order?}
+    L -->|No| M[Return Error Response]
+    L -->|Yes| N[Save Order in MongoDB]
+
+    N --> O[Return Order Response]
+    O --> P[Customer Receives Order Details]
 ```
 
 
