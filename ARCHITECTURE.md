@@ -348,12 +348,34 @@ Implementing WebSocket-based live tracking.
 
 Load testing and production deployment.
 
-15. Conclusion
+15. Overall system architecture
+ # System Architecture Diagram
+```mermaid
+flowchart TD
+    A[Customer / Postman] --> B[Express.js API]
+
+    B --> C[Authentication Middleware]
+
+    C --> D[Auth Routes]
+    C --> E[Order Routes]
+
+    D --> F[Auth Controller]
+    E --> G[Order Controller]
+
+    F --> H[User Model]
+    G --> I[Order Model]
+
+    H --> J[(MongoDB Atlas)]
+    I --> J
+```
+
+
+16. Conclusion
 
 Tomato Live is being developed as a modular food delivery backend with a focus on reliable order processing, authentication, and scalable architecture.
 
 The current implementation establishes the foundation for order management. Future development will extend this foundation with dispatch automation, payment verification, and real-time delivery tracking.
 
 Author: Prashant Kumar
+
 Project: Tomato Live
-Status: Under Active Development
