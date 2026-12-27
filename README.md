@@ -45,10 +45,11 @@ Retrieve orders.
 Initial idempotency implementation to help prevent duplicate order creation.
 
 📁 Project Structure
-
+```text
 tomato-live/
 │
 ├── src/
+│   │
 │   ├── config/
 │   │   └── db.js
 │   │
@@ -72,8 +73,12 @@ tomato-live/
 ├── .env
 ├── .gitignore
 ├── package.json
+├── package-lock.json
+│
 ├── README.md
 └── ARCHITECTURE.md
+```
+
 
 The structure may evolve as development continues.
 
