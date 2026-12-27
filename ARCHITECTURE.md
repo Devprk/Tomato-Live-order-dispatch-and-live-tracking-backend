@@ -8,48 +8,27 @@ The long-term objective is to develop a scalable backend architecture capable of
 
 2. Technology Stack
 
-Component
+Component                    Technology
 
-Technology
+Runtime                       Node.js
 
-Runtime
+Backend Framework             Express.js
 
-Node.js
+Database                      MongoDB Atlas
 
-Backend Framework
+ODM                          Mongoose
 
-Express.js
+Authentication                JWT
 
-Database
+Password Hashing              bcryptjs
 
-MongoDB Atlas
+API Testing                    Postman
 
-ODM
+Development                    VS Code
 
-Mongoose
+Future Caching                  Redis
 
-Authentication
-
-JWT
-
-Password Hashing
-
-bcryptjs
-
-API Testing
-
-Postman
-
-Development
-
-VS Code
-
-Future Caching
-
-
-Future Real-Time Communication
-
-WebSocket
+Future Real-Time Communication   WebSocket
 
 3. High-Level Architecture
 
@@ -214,29 +193,18 @@ User Collection
 
 Stores customer account information.
 
-Field
+Field                                          Description
 
-Description
+_id                                           Unique user identifier
 
-_id
+name                                          Customer name
 
-Unique user identifier
+email                                         Customer email
 
-name
+password                                     Hashed password
 
-Customer name
+createdAt                                    Account creation timestamp
 
-email
-
-Customer email
-
-password
-
-Hashed password
-
-createdAt
-
-Account creation timestamp
 
 Order Collection
 
@@ -244,37 +212,21 @@ Stores food delivery order information.
 
 The exact fields depend on the current Order.js schema. The intended design includes:
 
-Field
+Field                                            Description
 
-Description
+_id                                               Unique order identifier
 
-_id
+user                                              Reference to customer
 
-Unique order identifier
+status                                            Order processing status
 
-user
+items                                             Ordered products
 
-Reference to customer
+totalAmount                                       Order amount
 
-status
+idempotencyKey                                    Duplicate-order prevention key
 
-Order processing status
-
-items
-
-Ordered products
-
-totalAmount
-
-Order amount
-
-idempotencyKey
-
-Duplicate-order prevention key
-
-createdAt
-
-Order creation timestamp
+createdAt                                         Order creation timestamp
 
 9. Idempotency Design
 
@@ -348,65 +300,35 @@ Database access controls.
 
 13. Current Implementation Status
 
-Component
+Component                                              Status
 
-Status
+Node.js and Express setup                              Completed
 
-Node.js and Express setup
+MongoDB Atlas connection                               Completed
 
-Completed
+User registration                                     Completed
 
-MongoDB Atlas connection
+User login                                            Completed
 
-Completed
+JWT authentication                                    Completed
 
-User registration
+Protected user API                                    Completed
 
-Completed
+Order creation API                                    Implemented
 
-User login
+Order retrieval API                                   Implemented
 
-Completed
+Initial idempotency                                  Partially completed
 
-JWT authentication
+Order state machine                                   Pending
 
-Completed
+Payment verification                                    Pending
 
-Protected user API
+Automated dispatch                                    Pending
 
-Completed
+Redis integration                                     Pending
 
-Order creation API
-
-Implemented
-
-Order retrieval API
-
-Implemented
-
-Initial idempotency
-
-Partially completed
-
-Order state machine
-
-Pending
-
-Payment verification
-
-Pending
-
-Automated dispatch
-
-Pending
-
-Redis integration
-
-Pending
-
-Live tracking
-
-Pending
+Live tracking                                          Pending
 
 14. Future Development
 
