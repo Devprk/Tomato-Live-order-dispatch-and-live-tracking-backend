@@ -2,13 +2,13 @@ Tomato Live – Order Dispatch & Live Tracking Backend
 
 Tomato Live is a backend application designed to manage food delivery orders, authentication, and order dispatch operations. The project is built using Node.js, Express.js, and MongoDB Atlas, with an architecture designed to support scalable order management and future live delivery tracking.
 
-🚀 Project Overview
+Project Overview
 
 The goal of Tomato Live is to build a reliable backend system that handles customer authentication, order creation, order retrieval, and duplicate-order prevention.
 
 The system is designed with future enhancements such as automated dispatch, controlled order status transitions, and live delivery tracking.
 
-🛠️ Tech Stack
+Tech Stack
 
 Runtime: Node.js
 
@@ -104,35 +104,18 @@ npm run dev
 
 The backend will run at:
 
-http://localhost:5000
+http://localhost:5000  or https://tomato-live-order-dispatch-and-live-wado.onrender.com/
 
 🔌 API Endpoints
 
-Authentication APIs
+Authentication APIs                   |                    Method Endpoint                     |               Description
 
-Method
+POST                                   |                   /api/auth/register                   |              Register a user
 
-Endpoint
+POST                                 |                 /api/auth/login                         |                  Login user
 
-Description
+GET                                  |                  /api/auth/me                           |                 Get authenticated user
 
-POST
-
-/api/auth/register
-
-Register a user
-
-POST
-
-/api/auth/login
-
-Login user
-
-GET
-
-/api/auth/me
-
-Get authenticated user
 
 Order APIs
 
