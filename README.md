@@ -101,7 +101,7 @@ npm run dev
 The backend will run at:
 
 ```text
-http://localhost:5000
+http://localhost:5000  or https://tomato-live-order-dispatch-and-live-wado.onrender.com/
 ```
 
 ## API Endpoints
@@ -175,4 +175,4 @@ B.Tech – Computer Science & Information Technology
 ---
 
 **Project:** Tomato Live  
-**Status:** Under Active Development
+
