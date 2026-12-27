@@ -403,8 +403,6 @@ flowchart TD
 
 # Future live tracking architecture 
 
-## Order Processing Flow
-
 ```mermaid
 flowchart TD
     A[Customer] --> B[Send Order Request]
