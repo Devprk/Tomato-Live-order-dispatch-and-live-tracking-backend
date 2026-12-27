@@ -1,0 +1,45 @@
+tomato-live/
+│
+├── src/
+│   ├── config/
+│   │   ├── db.js
+│   │   
+│   │
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Order.js
+│   │   ├── Rider.js
+│   │   └── Payment.js
+│   │
+│   ├── routes/
+│   │   ├── auth.routes.js
+│   │   ├── order.routes.js
+│   │   ├── rider.routes.js
+│   │   ├── payment.routes.js
+│   │   └── support.routes.js
+│   │
+│   ├── controllers/
+│   ├── middleware/
+│   ├── services/
+│   │   ├── dispatch.service.js
+│   │   ├── tracking.service.js
+│   │   └── payment.service.js
+│   │
+│   ├── workers/
+│   │   └── dispatch.worker.js
+│   │
+│   ├── queues/
+│   │   └── dispatch.queue.js
+│   │
+│   ├── utils/
+│   ├── app.js
+│   └── server.js
+│
+├── tests/
+├── scripts/
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── README.md
+└── ARCHITECTURE.md
