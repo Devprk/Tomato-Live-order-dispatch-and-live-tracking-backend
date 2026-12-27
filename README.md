@@ -102,8 +102,6 @@ The backend will run at:
 
 ```text
 http://localhost:5000  
-
-https://tomato-live-order-dispatch-and-live-wado.onrender.com/
 ```
 
 ## API Endpoints
@@ -177,4 +175,6 @@ B.Tech – Computer Science & Information Technology
 ---
 
 **Project:** Tomato Live  
+**Live link** https://tomato-live-order-dispatch-and-live-wado.onrender.com/
+
 
