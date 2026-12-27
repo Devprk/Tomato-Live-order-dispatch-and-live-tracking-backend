@@ -4,7 +4,7 @@ Tomato Live is a food delivery order management and dispatch backend built using
 
 The system is designed to manage customer authentication, order creation, order retrieval, and reliable order processing.
 
-The long-term objective is to develop a scalable backend architecture capable of supporting approximately **50,000 orders**, with reliable dispatch operations and real-time delivery tracking.
+The long-term objective is to develop a scalable backend architecture capable of supporting approximately **50,00 orders**, with reliable dispatch operations and real-time delivery tracking.
 
 ---
 
@@ -135,7 +135,7 @@ The database currently supports user and order persistence.
 
 ---
 
-## 5. 🔐 Authentication Flow
+## 5.Authentication Flow
 
 ```mermaid
 sequenceDiagram
@@ -238,7 +238,7 @@ Atomic uniqueness, retry handling, and concurrency testing remain necessary for 
 
 ---
 
-## 9. 🔄 Order State Machine (Planned)
+## 9.Order State Machine (Planned)
 
 A controlled order state machine will prevent invalid order status transitions.
 
@@ -416,4 +416,3 @@ The current implementation establishes the foundation for order management. Futu
 
 **Technology Stack:** Node.js | Express.js | MongoDB Atlas | Mongoose | JWT
 
-⭐ If you find this project interesting, consider giving it a star!
