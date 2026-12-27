@@ -189,7 +189,4 @@ Prashant Kumar
 
 B.Tech – Computer Science & Information Technology
 
-GitHub: Add Your GitHub Profile Link
-
 Project: Tomato Live
-Status: Under Active Development
