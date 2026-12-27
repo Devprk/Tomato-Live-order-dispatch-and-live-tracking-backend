@@ -1,4 +1,4 @@
-# 🍅 Tomato Live – Food Delivery Order Management Backend
+#  Tomato Live – Food Delivery Order Management Backend
 
 Tomato Live is a food delivery order management and dispatch backend built using **Node.js, Express.js, and MongoDB Atlas**.
 
@@ -8,7 +8,7 @@ The long-term objective is to develop a scalable backend architecture capable of
 
 ---
 
-## 1. 🚀 Technology Stack
+## 1. Technology Stack
 
 | Component | Technology |
 |---|---|
@@ -25,7 +25,7 @@ The long-term objective is to develop a scalable backend architecture capable of
 
 ---
 
-## 2. 🏗️ High-Level Architecture
+## 2.High-Level Architecture
 
 ```mermaid
 flowchart TD
@@ -49,7 +49,7 @@ The application follows a modular, layered backend architecture.
 
 ---
 
-## 3. 📁 Project Directory Structure
+## 3. Project Directory Structure
 
 ```text
 tomato-live/
@@ -87,7 +87,7 @@ tomato-live/
 
 ---
 
-## 4. ⚙️ Architecture Layers
+## 4. Architecture Layers
 
 ### 4.1 Route Layer
 
@@ -163,7 +163,7 @@ Passwords are hashed using bcryptjs before being stored in MongoDB.
 
 ---
 
-## 6. 📦 Order Creation Flow
+## 6. Order Creation Flow
 
 ```mermaid
 sequenceDiagram
@@ -189,7 +189,7 @@ Further concurrency and retry testing is required.
 
 ---
 
-## 7. 🗄️ Database Design
+## 7. Database Design
 
 ### 7.1 User Collection
 
@@ -221,7 +221,7 @@ The exact fields depend on the current `Order.js` schema. The intended design in
 
 ---
 
-## 8. 🔁 Idempotency Design
+## 8.Idempotency Design
 
 Idempotency helps ensure that repeated requests do not unintentionally create duplicate orders.
 
@@ -262,7 +262,7 @@ This is a proposed workflow and is not yet implemented.
 
 ---
 
-## 10. 📈 Scalability Strategy
+## 10. Scalability Strategy
 
 The architecture is designed to evolve as the order volume increases.
 
@@ -288,7 +288,7 @@ The architecture is designed to evolve as the order volume increases.
 
 ---
 
-## 12. 📊 Current Implementation Status
+## 12.Current Implementation Status
 
 | Component | Status |
 |---|---|
@@ -309,7 +309,7 @@ The architecture is designed to evolve as the order volume increases.
 
 ---
 
-## 13. 🔮 Future Development
+## 13. Future Development
 
 The next development phases will focus on:
 
@@ -323,7 +323,7 @@ The next development phases will focus on:
 
 ---
 
-## 14. 🌐 Overall System Architecture
+## 14.Overall System Architecture
 
 ```mermaid
 flowchart TD
@@ -346,7 +346,7 @@ flowchart TD
 
 ---
 
-## 15. 🛒 Order Processing Flow
+## 15. Order Processing Flow
 
 ```mermaid
 flowchart TD
@@ -374,7 +374,7 @@ flowchart TD
 
 ---
 
-## 16. 📍 Future Live Tracking Architecture
+## 16.Future Live Tracking Architecture
 
 ```mermaid
 flowchart TD
@@ -402,7 +402,7 @@ flowchart TD
 
 ---
 
-## 17. 🎯 Conclusion
+## 17. Conclusion
 
 Tomato Live is being developed as a modular food delivery backend with a focus on reliable order processing, authentication, and scalable architecture.
 
