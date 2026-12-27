@@ -1,37 +1,33 @@
-1. Overview
+# 🍅 Tomato Live – Food Delivery Order Management Backend
 
-Tomato Live is a food delivery order management and dispatch backend built using Node.js, Express.js, and MongoDB Atlas.
+Tomato Live is a food delivery order management and dispatch backend built using **Node.js, Express.js, and MongoDB Atlas**.
 
 The system is designed to manage customer authentication, order creation, order retrieval, and reliable order processing.
 
-The long-term objective is to develop a scalable backend architecture capable of supporting approximately 50,000 orders with reliable dispatch operations and real-time delivery tracking.
+The long-term objective is to develop a scalable backend architecture capable of supporting approximately **50,000 orders**, with reliable dispatch operations and real-time delivery tracking.
 
-2. Technology Stack
+---
 
-Component                    Technology
+## 1. 🚀 Technology Stack
 
-Runtime                       Node.js
+| Component | Technology |
+|---|---|
+| Runtime | Node.js |
+| Backend Framework | Express.js |
+| Database | MongoDB Atlas |
+| ODM | Mongoose |
+| Authentication | JWT |
+| Password Hashing | bcryptjs |
+| API Testing | Postman |
+| Development | VS Code |
+| Future Caching | Redis |
+| Future Real-Time Communication | WebSocket |
 
-Backend Framework             Express.js
+---
 
-Database                      MongoDB Atlas
+## 2. 🏗️ High-Level Architecture
 
-ODM                          Mongoose
-
-Authentication                JWT
-
-Password Hashing              bcryptjs
-
-API Testing                    Postman
-
-Development                    VS Code
-
-Future Caching                  Redis
-
-Future Real-Time Communication   WebSocket
-
-3. High-Level Architecture
-
+```mermaid
 flowchart TD
     A[Customer / Client] --> B[Express.js API]
     B --> C[Authentication Middleware]
@@ -47,12 +43,13 @@ flowchart TD
     I -. Future .-> J[Redis]
     J -. Future .-> K[WebSocket]
     K -. Future .-> A
+```
 
 The application follows a modular, layered backend architecture.
 
-4. Project Directory Structure
+---
 
-# Project File Structure
+## 3. 📁 Project Directory Structure
 
 ```text
 tomato-live/
@@ -88,92 +85,87 @@ tomato-live/
 └── ARCHITECTURE.md
 ```
 
-5. Architecture Layers
+---
 
-5.1 Route Layer
+## 4. ⚙️ Architecture Layers
+
+### 4.1 Route Layer
 
 The route layer defines API endpoints and connects incoming HTTP requests to their respective controllers.
 
-Responsibilities:
+**Responsibilities:**
+- Define API endpoints.
+- Apply authentication middleware.
+- Forward requests to controllers.
 
-Define API endpoints.
-
-Apply authentication middleware.
-
-Forward requests to controllers.
-
-5.2 Controller Layer
+### 4.2 Controller Layer
 
 The controller layer handles application business logic.
 
-Responsibilities:
+**Responsibilities:**
+- Register and authenticate users.
+- Generate JWT tokens.
+- Create orders.
+- Retrieve order information.
+- Handle API responses and errors.
 
-Register and authenticate users.
-
-Generate JWT tokens.
-
-Create orders.
-
-Retrieve order information.
-
-Handle API responses and errors.
-
-5.3 Middleware Layer
+### 4.3 Middleware Layer
 
 Authentication middleware protects private endpoints.
 
-Responsibilities:
+**Responsibilities:**
+- Extract JWT from request headers.
+- Verify token validity.
+- Identify the authenticated user.
+- Allow or reject protected requests.
 
-Extract JWT from request headers.
-
-Verify token validity.
-
-Identify the authenticated user.
-
-Allow or reject protected requests.
-
-5.4 Model Layer
+### 4.4 Model Layer
 
 Mongoose models define the structure of MongoDB documents.
 
-Current models:
+**Current Models:**
+- User
+- Order
 
-User
-
-Order
-
-5.5 Database Layer
+### 4.5 Database Layer
 
 MongoDB Atlas stores application data.
 
 The database currently supports user and order persistence.
 
-6. Authentication Flow
+---
 
+## 5. 🔐 Authentication Flow
+
+```mermaid
 sequenceDiagram
     participant C as Customer
     participant API as Express API
     participant DB as MongoDB
 
     C->>API: POST /api/auth/register
-    API->>API: Hash password
-    API->>DB: Save user
-    DB-->>API: User created
-    API-->>C: Registration response
+    API->>API: Hash Password
+    API->>DB: Save User
+    DB-->>API: User Created
+    API-->>C: Registration Response
 
     C->>API: POST /api/auth/login
-    API->>DB: Find user
-    DB-->>API: User details
-    API->>API: Verify password
+    API->>DB: Find User
+    DB-->>API: User Details
+    API->>API: Verify Password
     API->>API: Generate JWT
-    API-->>C: JWT token
+    API-->>C: JWT Token
+```
 
 JWT authentication is used to secure private API endpoints.
 
 Passwords are hashed using bcryptjs before being stored in MongoDB.
 
-7. Order Creation Flow
+---
 
+## 6. 📦 Order Creation Flow
+
+```mermaid
 sequenceDiagram
     participant C as Customer
     participant API as Express API
@@ -183,82 +175,76 @@ sequenceDiagram
 
     C->>API: POST /api/orders
     API->>M: Verify JWT
-    M-->>API: Authenticated user
-    API->>OC: Process order
-    OC->>DB: Check idempotency key
-    OC->>DB: Create order
-    DB-->>OC: Order saved
-    OC-->>C: Order response
+    M-->>API: Authenticated User
+    API->>OC: Process Order
+    OC->>DB: Check Idempotency Key
+    OC->>DB: Create Order
+    DB-->>OC: Order Saved
+    OC-->>C: Order Response
+```
 
 The order creation flow uses authentication and an initial idempotency mechanism to help prevent duplicate order creation.
 
 Further concurrency and retry testing is required.
 
-8. Database Design
+---
 
-User Collection
+## 7. 🗄️ Database Design
+
+### 7.1 User Collection
 
 Stores customer account information.
 
-Field                                          Description
+| Field | Description |
+|---|---|
+| `_id` | Unique user identifier |
+| `name` | Customer name |
+| `email` | Customer email |
+| `password` | Hashed password |
+| `createdAt` | Account creation timestamp |
 
-_id                                           Unique user identifier
-
-name                                          Customer name
-
-email                                         Customer email
-
-password                                     Hashed password
-
-createdAt                                    Account creation timestamp
-
-
-Order Collection
+### 7.2 Order Collection
 
 Stores food delivery order information.
 
-The exact fields depend on the current Order.js schema. The intended design includes:
+The exact fields depend on the current `Order.js` schema. The intended design includes:
 
-Field                                            Description
+| Field | Description |
+|---|---|
+| `_id` | Unique order identifier |
+| `user` | Reference to customer |
+| `status` | Order processing status |
+| `items` | Ordered products |
+| `totalAmount` | Order amount |
+| `idempotencyKey` | Duplicate-order prevention key |
+| `createdAt` | Order creation timestamp |
 
-_id                                               Unique order identifier
+---
 
-user                                              Reference to customer
-
-status                                            Order processing status
-
-items                                             Ordered products
-
-totalAmount                                       Order amount
-
-idempotencyKey                                    Duplicate-order prevention key
-
-createdAt                                         Order creation timestamp
-
-9. Idempotency Design
+## 8. 🔁 Idempotency Design
 
 Idempotency helps ensure that repeated requests do not unintentionally create duplicate orders.
 
-The initial implementation uses an idempotency key and duplicate-order lookup.
+### Expected Workflow
 
-Expected behavior:
+1. Customer submits an order with an idempotency key.
+2. Backend checks whether the key has already been used.
+3. If a matching order exists, the existing result can be returned.
+4. Otherwise, the backend creates a new order.
 
-Customer submits an order with an idempotency key.
+**Current Status:** Initial implementation completed.
 
-Backend checks whether the key has already been used.
+Atomic uniqueness, retry handling, and concurrency testing remain necessary for stronger guarantees.
 
-If a matching order exists, the existing result can be returned.
+---
 
-Otherwise, the backend creates a new order.
-
-Current status: Initial implementation completed. Atomic uniqueness, retry handling, and concurrency testing remain necessary for stronger guarantees.
-
-10. Order State Machine (Planned)
+## 9. 🔄 Order State Machine (Planned)
 
 A controlled order state machine will prevent invalid order status transitions.
 
-Planned order lifecycle:
+### Planned Order Lifecycle
 
+```mermaid
 stateDiagram-v2
     [*] --> Pending
     Pending --> Confirmed
@@ -270,93 +256,75 @@ stateDiagram-v2
 
     Pending --> Cancelled
     Confirmed --> Cancelled
+```
 
 This is a proposed workflow and is not yet implemented.
 
-11. Scalability Strategy
+---
+
+## 10. 📈 Scalability Strategy
 
 The architecture is designed to evolve as the order volume increases.
 
-Planned improvements:
+| Improvement | Purpose |
+|---|---|
+| Database Indexing | Improve order lookup performance |
+| Redis | Support caching and future real-time location updates |
+| WebSockets | Deliver live order and tracking updates |
+| Background Jobs | Process dispatch operations asynchronously |
+| Horizontal Scaling | Run multiple backend instances |
+| Monitoring | Track API performance, errors, and database activity |
 
-Database indexing: Improve order lookup performance.
+---
 
-Redis: Support caching and future real-time location updates.
+## 11. 🛡️ Security Considerations
 
-WebSockets: Deliver live order and tracking updates.
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected API routes.
+- Environment variables for sensitive configuration.
+- Input validation and request error handling.
+- Database access controls.
 
-Background jobs: Process dispatch operations asynchronously.
+---
 
-Horizontal scaling: Run multiple backend instances.
+## 12. 📊 Current Implementation Status
 
-Monitoring: Track API performance, errors, and database activity.
+| Component | Status |
+|---|---|
+| Node.js and Express Setup | ✅ Completed |
+| MongoDB Atlas Connection | ✅ Completed |
+| User Registration | ✅ Completed |
+| User Login | ✅ Completed |
+| JWT Authentication | ✅ Completed |
+| Protected User API | ✅ Completed |
+| Order Creation API | ✅ Implemented |
+| Order Retrieval API | ✅ Implemented |
+| Initial Idempotency | 🟡 Partially Completed |
+| Order State Machine | ⏳ Pending |
+| Payment Verification | ⏳ Pending |
+| Automated Dispatch | ⏳ Pending |
+| Redis Integration | ⏳ Pending |
+| Live Tracking | ⏳ Pending |
 
-12. Security Considerations
+---
 
-Password hashing using bcryptjs.
-
-JWT-based authentication.
-
-Protected API routes.
-
-Environment variables for sensitive configuration.
-
-Input validation and request error handling.
-
-Database access controls.
-
-13. Current Implementation Status
-
-Component                                              Status
-
-Node.js and Express setup                              Completed
-
-MongoDB Atlas connection                               Completed
-
-User registration                                     Completed
-
-User login                                            Completed
-
-JWT authentication                                    Completed
-
-Protected user API                                    Completed
-
-Order creation API                                    Implemented
-
-Order retrieval API                                   Implemented
-
-Initial idempotency                                  Partially completed
-
-Order state machine                                   Pending
-
-Payment verification                                    Pending
-
-Automated dispatch                                    Pending
-
-Redis integration                                     Pending
-
-Live tracking                                          Pending
-
-14. Future Development
+## 13. 🔮 Future Development
 
 The next development phases will focus on:
 
-Strengthening idempotency with concurrency protection.
+1. Strengthening idempotency with concurrency protection.
+2. Implementing controlled order state transitions.
+3. Adding payment verification.
+4. Building automated order dispatch.
+5. Integrating Redis where needed.
+6. Implementing WebSocket-based live tracking.
+7. Load testing and production deployment.
 
-Implementing controlled order state transitions.
+---
 
-Adding payment verification.
+## 14. 🌐 Overall System Architecture
 
-Building automated order dispatch.
-
-Integrating Redis where needed.
-
-Implementing WebSocket-based live tracking.
-
-Load testing and production deployment.
-
-15. Overall system architecture
- # System Architecture Diagram
 ```mermaid
 flowchart TD
     A[Customer / Postman] --> B[Express.js API]
@@ -376,32 +344,9 @@ flowchart TD
     I --> J
 ```
 
-# Order Processing Flow
-```mermaid
-flowchart TD
-    A[Customer] --> B[Send Order Request]
-    B --> C[Express.js Order API]
-    C --> D[JWT Authentication]
-    D --> E{Authenticated?}
+---
 
-    E -->|No| F[Return 401 Unauthorized]
-    E -->|Yes| G[Order Controller]
-
-    G --> H[Check Idempotency Key]
-    H --> I{Duplicate Order?}
-
-    I -->|Yes| J[Return Existing Order]
-    I -->|No| K[Validate Order Data]
-
-    K --> L{Valid Order?}
-    L -->|No| M[Return Error Response]
-    L -->|Yes| N[Save Order in MongoDB]
-
-    N --> O[Return Order Response]
-    O --> P[Customer Receives Order Details]
-```
-
-# Future live tracking architecture 
+## 15. 🛒 Order Processing Flow
 
 ```mermaid
 flowchart TD
@@ -427,13 +372,48 @@ flowchart TD
     O --> P[Customer Receives Order Details]
 ```
 
+---
 
-16. Conclusion
+## 16. 📍 Future Live Tracking Architecture
+
+```mermaid
+flowchart TD
+    A[Customer] --> B[Send Order Request]
+    B --> C[Express.js Order API]
+    C --> D[JWT Authentication]
+    D --> E{Authenticated?}
+
+    E -->|No| F[Return 401 Unauthorized]
+    E -->|Yes| G[Order Controller]
+
+    G --> H[Check Idempotency Key]
+    H --> I{Duplicate Order?}
+
+    I -->|Yes| J[Return Existing Order]
+    I -->|No| K[Validate Order Data]
+
+    K --> L{Valid Order?}
+    L -->|No| M[Return Error Response]
+    L -->|Yes| N[Save Order in MongoDB]
+
+    N --> O[Return Order Response]
+    O --> P[Customer Receives Order Details]
+```
+
+---
+
+## 17. 🎯 Conclusion
 
 Tomato Live is being developed as a modular food delivery backend with a focus on reliable order processing, authentication, and scalable architecture.
 
 The current implementation establishes the foundation for order management. Future development will extend this foundation with dispatch automation, payment verification, and real-time delivery tracking.
 
-Author: Prashant Kumar
+---
 
-Project: Tomato Live
+**Author:** Prashant Kumar
+
+**Project:** Tomato Live
+
+**Technology Stack:** Node.js | Express.js | MongoDB Atlas | Mongoose | JWT
+
+⭐ If you find this project interesting, consider giving it a star!
