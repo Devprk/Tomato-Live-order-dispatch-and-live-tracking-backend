@@ -3,6 +3,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 
 const authRoutes = require("./routes/auth.routes");
+const orderRoutes = require("./routes/order.routes");
 
 const app = express();
 
@@ -25,8 +26,6 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/orders", orderRoutes);
 
 module.exports = app;
-const orderRoutes = require("./routes/order.routes");
-
-app.use("/api/orders", orderRoutes);
