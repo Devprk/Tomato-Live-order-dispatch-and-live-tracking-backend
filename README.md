@@ -119,23 +119,10 @@ GET                                  |                  /api/auth/me            
 
 Order APIs
 
-Method
+Method       |   Endpoint  | Description
 
-Endpoint
-
-Description
-
-POST
-
-/api/orders
-
-Create an order
-
-GET
-
-/api/orders/:id
-
-Retrieve an order
+POST    |  /api/orders     |Create an order
+GET      |/api/orders/:id  |Retrieve an order
 
 Protected endpoints require a valid JWT access token.
 
@@ -173,7 +160,7 @@ WebSocket-based live location updates
 
 Production deployment and monitoring
 
-🏗️ Architecture
+ Architecture
 
 The project follows a modular backend architecture:
 
