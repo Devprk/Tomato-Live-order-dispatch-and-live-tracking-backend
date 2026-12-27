@@ -98,7 +98,9 @@ npm install
 Create a .env file in the root directory:
 
 PORT=5000
+
 MONGO_URI=your_mongodb_atlas_connection_string
+
 JWT_SECRET=your_secret_key
 
 Never commit your actual .env file or expose database credentials.
