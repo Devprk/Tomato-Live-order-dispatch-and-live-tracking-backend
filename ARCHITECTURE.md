@@ -1,50 +1,77 @@
-Tomato Live – Order Dispatch & Live Tracking Backend
+1. Overview
 
-Tomato Live is a backend application designed to manage food delivery orders, authentication, and order dispatch operations. The project is built using Node.js, Express.js, and MongoDB Atlas, with an architecture designed to support scalable order management and future live delivery tracking.
+Tomato Live is a food delivery order management and dispatch backend built using Node.js, Express.js, and MongoDB Atlas.
 
-🚀 Project Overview
+The system is designed to manage customer authentication, order creation, order retrieval, and reliable order processing.
 
-The goal of Tomato Live is to build a reliable backend system that handles customer authentication, order creation, order retrieval, and duplicate-order prevention.
+The long-term objective is to develop a scalable backend architecture capable of supporting approximately 50,000 orders with reliable dispatch operations and real-time delivery tracking.
 
-The system is designed with future enhancements such as automated dispatch, controlled order status transitions, and live delivery tracking.
+2. Technology Stack
 
-🛠️ Tech Stack
+Component
 
-Runtime: Node.js
+Technology
 
-Backend Framework: Express.js
+Runtime
 
-Database: MongoDB Atlas
+Node.js
 
-ODM: Mongoose
+Backend Framework
 
-Authentication: JWT (JSON Web Token)
+Express.js
 
-Password Security: bcryptjs
+Database
 
-API Testing: Postman
+MongoDB Atlas
 
-Development Environment: Visual Studio Code
+ODM
 
-✨ Implemented Features
+Mongoose
 
-User registration.
+Authentication
 
-User login with JWT authentication.
+JWT
 
-Password hashing using bcryptjs.
+Password Hashing
 
-Protected API routes.
+bcryptjs
 
-Retrieve authenticated user profile.
+API Testing
 
-Create food delivery orders.
+Postman
 
-Retrieve orders.
+Development
 
-Initial idempotency implementation to help prevent duplicate order creation.
+VS Code
 
-📁 Project Structure
+Future Caching
+
+
+Future Real-Time Communication
+
+WebSocket
+
+3. High-Level Architecture
+
+flowchart TD
+    A[Customer / Client] --> B[Express.js API]
+    B --> C[Authentication Middleware]
+    C --> D[Route Layer]
+    D --> E[Controller Layer]
+    E --> F[Model Layer]
+    F --> G[(MongoDB Atlas)]
+
+    E --> H[Order Management]
+    H --> G
+
+    H -. Future .-> I[Dispatch Service]
+    I -. Future .-> J[Redis]
+    J -. Future .-> K[WebSocket]
+    K -. Future .-> A
+
+The application follows a modular, layered backend architecture.
+
+4. Project Directory Structure
 
 tomato-live/
 │
@@ -75,150 +102,336 @@ tomato-live/
 ├── README.md
 └── ARCHITECTURE.md
 
-The structure may evolve as development continues.
+5. Architecture Layers
 
-⚙️ Installation and Setup
+5.1 Route Layer
 
-1. Clone the repository
+The route layer defines API endpoints and connects incoming HTTP requests to their respective controllers.
 
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd tomato-live
+Responsibilities:
 
-2. Install dependencies
+Define API endpoints.
 
-npm install
+Apply authentication middleware.
 
-3. Configure environment variables
+Forward requests to controllers.
 
-Create a .env file in the root directory:
+5.2 Controller Layer
 
-PORT=5000
-MONGO_URI=your_mongodb_atlas_connection_string
-JWT_SECRET=your_secret_key
+The controller layer handles application business logic.
 
-Never commit your actual .env file or expose database credentials.
+Responsibilities:
 
-4. Start the server
+Register and authenticate users.
 
-npm run dev
+Generate JWT tokens.
 
-The backend will run at:
+Create orders.
 
-http://localhost:5000
+Retrieve order information.
 
-🔌 API Endpoints
+Handle API responses and errors.
 
-Authentication APIs
+5.3 Middleware Layer
 
-Method
+Authentication middleware protects private endpoints.
 
-Endpoint
+Responsibilities:
+
+Extract JWT from request headers.
+
+Verify token validity.
+
+Identify the authenticated user.
+
+Allow or reject protected requests.
+
+5.4 Model Layer
+
+Mongoose models define the structure of MongoDB documents.
+
+Current models:
+
+User
+
+Order
+
+5.5 Database Layer
+
+MongoDB Atlas stores application data.
+
+The database currently supports user and order persistence.
+
+6. Authentication Flow
+
+sequenceDiagram
+    participant C as Customer
+    participant API as Express API
+    participant DB as MongoDB
+
+    C->>API: POST /api/auth/register
+    API->>API: Hash password
+    API->>DB: Save user
+    DB-->>API: User created
+    API-->>C: Registration response
+
+    C->>API: POST /api/auth/login
+    API->>DB: Find user
+    DB-->>API: User details
+    API->>API: Verify password
+    API->>API: Generate JWT
+    API-->>C: JWT token
+
+JWT authentication is used to secure private API endpoints.
+
+Passwords are hashed using bcryptjs before being stored in MongoDB.
+
+7. Order Creation Flow
+
+sequenceDiagram
+    participant C as Customer
+    participant API as Express API
+    participant M as Auth Middleware
+    participant OC as Order Controller
+    participant DB as MongoDB
+
+    C->>API: POST /api/orders
+    API->>M: Verify JWT
+    M-->>API: Authenticated user
+    API->>OC: Process order
+    OC->>DB: Check idempotency key
+    OC->>DB: Create order
+    DB-->>OC: Order saved
+    OC-->>C: Order response
+
+The order creation flow uses authentication and an initial idempotency mechanism to help prevent duplicate order creation.
+
+Further concurrency and retry testing is required.
+
+8. Database Design
+
+User Collection
+
+Stores customer account information.
+
+Field
 
 Description
 
-POST
+_id
 
-/api/auth/register
+Unique user identifier
 
-Register a user
+name
 
-POST
+Customer name
 
-/api/auth/login
+email
 
-Login user
+Customer email
 
-GET
+password
 
-/api/auth/me
+Hashed password
 
-Get authenticated user
+createdAt
 
-Order APIs
+Account creation timestamp
 
-Method
+Order Collection
 
-Endpoint
+Stores food delivery order information.
+
+The exact fields depend on the current Order.js schema. The intended design includes:
+
+Field
 
 Description
 
-POST
+_id
 
-/api/orders
+Unique order identifier
 
-Create an order
+user
 
-GET
+Reference to customer
 
-/api/orders/:id
+status
 
-Retrieve an order
+Order processing status
 
-Protected endpoints require a valid JWT access token.
+items
 
-Authorization: Bearer YOUR_JWT_TOKEN
+Ordered products
 
-Check the current route implementation for exact request and response formats.
+totalAmount
 
-🔄 Development Roadmap
+Order amount
+
+idempotencyKey
+
+Duplicate-order prevention key
+
+createdAt
+
+Order creation timestamp
+
+9. Idempotency Design
+
+Idempotency helps ensure that repeated requests do not unintentionally create duplicate orders.
+
+The initial implementation uses an idempotency key and duplicate-order lookup.
+
+Expected behavior:
+
+Customer submits an order with an idempotency key.
+
+Backend checks whether the key has already been used.
+
+If a matching order exists, the existing result can be returned.
+
+Otherwise, the backend creates a new order.
+
+Current status: Initial implementation completed. Atomic uniqueness, retry handling, and concurrency testing remain necessary for stronger guarantees.
+
+10. Order State Machine (Planned)
+
+A controlled order state machine will prevent invalid order status transitions.
+
+Planned order lifecycle:
+
+stateDiagram-v2
+    [*] --> Pending
+    Pending --> Confirmed
+    Confirmed --> Preparing
+    Preparing --> Ready
+    Ready --> Assigned
+    Assigned --> PickedUp
+    PickedUp --> Delivered
+
+    Pending --> Cancelled
+    Confirmed --> Cancelled
+
+This is a proposed workflow and is not yet implemented.
+
+11. Scalability Strategy
+
+The architecture is designed to evolve as the order volume increases.
+
+Planned improvements:
+
+Database indexing: Improve order lookup performance.
+
+Redis: Support caching and future real-time location updates.
+
+WebSockets: Deliver live order and tracking updates.
+
+Background jobs: Process dispatch operations asynchronously.
+
+Horizontal scaling: Run multiple backend instances.
+
+Monitoring: Track API performance, errors, and database activity.
+
+12. Security Considerations
+
+Password hashing using bcryptjs.
+
+JWT-based authentication.
+
+Protected API routes.
+
+Environment variables for sensitive configuration.
+
+Input validation and request error handling.
+
+Database access controls.
+
+13. Current Implementation Status
+
+Component
+
+Status
+
+Node.js and Express setup
+
+Completed
 
 MongoDB Atlas connection
 
-User registration and login
+Completed
+
+User registration
+
+Completed
+
+User login
+
+Completed
 
 JWT authentication
 
-Protected routes
+Completed
 
-Initial order creation and retrieval
+Protected user API
 
-Initial idempotency implementation
+Completed
 
-Comprehensive idempotency and concurrency testing
+Order creation API
+
+Implemented
+
+Order retrieval API
+
+Implemented
+
+Initial idempotency
+
+Partially completed
 
 Order state machine
 
-Controlled order status transitions
+Pending
 
 Payment verification
 
-Automated order dispatch
+Pending
 
-Redis-based real-time tracking
+Automated dispatch
 
-WebSocket-based live location updates
+Pending
 
-Production deployment and monitoring
+Redis integration
 
-🏗️ Architecture
+Pending
 
-The project follows a modular backend architecture:
+Live tracking
 
-Routes: Define API endpoints.
+Pending
 
-Controllers: Handle application logic.
+14. Future Development
 
-Models: Define MongoDB schemas.
+The next development phases will focus on:
 
-Middleware: Handle authentication and request protection.
+Strengthening idempotency with concurrency protection.
 
-Config: Manage database connectivity.
+Implementing controlled order state transitions.
 
-For more details, see ARCHITECTURE.md.
+Adding payment verification.
 
-🎯 Project Objective
+Building automated order dispatch.
 
-The objective is to develop a scalable backend capable of supporting high-volume food delivery operations, reliable order processing, and real-time delivery tracking.
+Integrating Redis where needed.
 
-The architecture is intended to evolve toward handling approximately 50,000 orders, with appropriate performance testing and infrastructure improvements.
+Implementing WebSocket-based live tracking.
 
-👨‍💻 Author
+Load testing and production deployment.
 
-Prashant Kumar
+15. Conclusion
 
-B.Tech – Computer Science & Information Technology
+Tomato Live is being developed as a modular food delivery backend with a focus on reliable order processing, authentication, and scalable architecture.
 
-GitHub: Add Your GitHub Profile Link
+The current implementation establishes the foundation for order management. Future development will extend this foundation with dispatch automation, payment verification, and real-time delivery tracking.
 
+Author: Prashant Kumar
 Project: Tomato Live
 Status: Under Active Development
